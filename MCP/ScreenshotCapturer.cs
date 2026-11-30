@@ -1,4 +1,5 @@
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
@@ -27,6 +28,14 @@ namespace GTerm.MCP
         private const double MaxZoom = 4.0;
 
         private static readonly TimeSpan FrameTtl = TimeSpan.FromSeconds(60);
+
+        private static readonly DecoderOptions JpegDecodeOptions = new() { SkipMetadata = true };
+
+        private static Image<Rgb24> DecodeJpeg(byte[] jpeg)
+        {
+            using MemoryStream stream = new(jpeg, writable: false);
+            return JpegDecoder.Instance.Decode<Rgb24>(JpegDecodeOptions, stream);
+        }
 
         private readonly LuaExecutor Lua;
 
@@ -153,7 +162,7 @@ namespace GTerm.MCP
         {
             try
             {
-                using Image<Rgb24> image = Image.Load<Rgb24>(frame);
+                using Image<Rgb24> image = DecodeJpeg(frame);
 
                 // Read these BEFORE the Mutate below: cropping and resizing change image.Width/Height
                 // in place, so afterwards they describe the output, not the screen.
@@ -223,7 +232,7 @@ namespace GTerm.MCP
 
             if (outW == width && outH == height) return (jpeg, 1.0, width, height);
 
-            using Image<Rgb24> image = Image.Load<Rgb24>(jpeg);
+            using Image<Rgb24> image = DecodeJpeg(jpeg);
             image.Mutate(c => c.Resize(new ResizeOptions
             {
                 Size = new Size(outW, outH),

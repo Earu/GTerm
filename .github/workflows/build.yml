@@ -70,7 +70,7 @@ jobs:
       matrix:
         include:
           # x64 targets build against the x86-64-support branch (generator v3,
-          # premake beta6). x86 targets build against the main/master branch
+          # premake beta8). x86 targets build against the main/master branch
           # (generator v2, premake beta8) because that is the only SDK that fully
           # declares SpewOutputFunc for the 32-bit build.
 
@@ -80,7 +80,7 @@ jobs:
             project_dir: projects/linux/gmake
             gmc_ref: x86-64-support-sourcesdk
             generator_version: 3
-            premake_version: 5.0.0-beta6
+            premake_version: 5.0.0-beta8
             config: releasewithsymbols_x86_64
             arch_dir: x86_64
             artifact: gmsv_gterm_linux64.dll
@@ -100,7 +100,7 @@ jobs:
             project_dir: projects/macosx/gmake
             gmc_ref: x86-64-support-sourcesdk
             generator_version: 3
-            premake_version: 5.0.0-beta6
+            premake_version: 5.0.0-beta8
             config: releasewithsymbols_x86_64
             arch_dir: x86_64
             artifact: gmsv_gterm_osx64.dll
@@ -110,7 +110,7 @@ jobs:
             project_dir: projects/windows/vs2022
             gmc_ref: x86-64-support-sourcesdk
             generator_version: 3
-            premake_version: 5.0.0-beta6
+            premake_version: 5.0.0-beta8
             config: releasewithsymbols_x86_64
             arch_dir: x86_64
             msbuild_platform: x64
